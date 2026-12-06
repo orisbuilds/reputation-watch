@@ -2746,6 +2746,10 @@ var qrcode = function() {
     document.body.appendChild(a); a.click(); a.remove();
   }
 
+  function esc(v){
+    return String(v==null?'':v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
   function renderComplaints(list){
     const tb=document.getElementById('complaints');
     const cnt=document.getElementById('inboxCount');
@@ -2753,9 +2757,9 @@ var qrcode = function() {
     if(!list || !list.length){tb.innerHTML='<tr><td colspan="3" class="empty">No complaints yet — that’s a good thing.</td></tr>';return;}
     tb.innerHTML=list.map(c=>`
       <tr>
-        <td><span class="pill">Needs follow-up</span><div style="margin-top:7px;">${(c.message||'')}</div></td>
-        <td class="contact">${c.name||'(left anonymous)'}${c.contact?'<br><span style="color:var(--muted)">'+c.contact+'</span>':''}</td>
-        <td class="date">${c.created_at||''}</td>
+        <td><span class="pill">Needs follow-up</span><div style="margin-top:7px;">${esc(c.message)}</div></td>
+        <td class="contact">${c.name?esc(c.name):'(left anonymous)'}${c.contact?'<br><span style="color:var(--muted)">'+esc(c.contact)+'</span>':''}</td>
+        <td class="date">${esc(c.created_at)}</td>
       </tr>`).join('');
   }
 </script>
