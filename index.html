@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chairside — Patient feedback that grows your reviews</title>
+<meta name="description" content="Chairside turns happy dental patients into Google reviews and gives unhappy ones a direct line to your office, so you hear problems first. One QR code at the front desk.">
+<link rel="canonical" href="https://trychairside.com/">
+
+<!-- Icons -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f5f1e8">
+
+<!-- Open Graph / link previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chairside">
+<meta property="og:url" content="https://trychairside.com/">
+<meta property="og:title" content="Chairside — More 5-star reviews. Hear problems first.">
+<meta property="og:description" content="Chairside turns happy dental patients into Google reviews and gives unhappy ones a direct line to your office, so you hear problems first. One QR code at the front desk.">
+<meta property="og:image" content="https://trychairside.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chairside — More 5-star reviews. Hear problems first.">
+<meta name="twitter:description" content="Turn happy dental patients into Google reviews, and hear problems first.">
+<meta name="twitter:image" content="https://trychairside.com/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#f5f1e8;      /* chart paper */
+    --card:#fffdf8;
+    --ink:#1c2b28;
+    --ink-2:#4a5855;
+    --rule:#d9d2c3;
+    --rule-dark:#1c2b28;
+    --teal:#0f6b63;       /* Chairside */
+    --teal-tint:#dfece8;
+    --honey:#b97a1c;      /* "How'd we do?" */
+    --honey-tint:#f6e7c9;
+    --red:#a8382c;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  section[id]{scroll-margin-top:24px;}
+
+  /* chart-style label: small mono caps */
+  .label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);}
+
+  /* ---------- header ---------- */
+  .top{display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1.5px solid var(--rule-dark);}
+  .word{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:23px;letter-spacing:-.01em;}
+  .word svg{width:30px;height:30px;flex:none;}
+  .top .sp{flex:1;}
+  .top a.nl{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2);}
+  .top a.nl:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px;}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:16px;padding:13px 22px;border:1.5px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--paper);transition:background .15s,color .15s;}
+  .btn:hover{background:var(--teal);border-color:var(--teal);}
+  .btn.line{background:transparent;color:var(--ink);}
+  .btn.line:hover{background:var(--ink);color:var(--paper);}
+  .btn.sm{font-size:14.5px;padding:9px 16px;}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;padding:64px 0 72px;align-items:center;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6.4vw,78px);line-height:1.02;letter-spacing:-.025em;margin:16px 0 0;}
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--teal);}
+  .hero .lede{font-size:19px;color:var(--ink-2);max-width:36ch;margin:26px 0 0;}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
+  .hero .fine{margin-top:18px;font-size:14px;color:var(--ink-2);}
+  .hero .fine a{color:var(--teal);font-weight:600;}
+
+  /* the table tent: the real thing that sits on a front desk */
+  .tent{justify-self:end;width:100%;max-width:330px;}
+  .tent .card{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:26px 26px 22px;text-align:center;position:relative;transform:rotate(1.2deg);box-shadow:6px 7px 0 var(--ink);}
+  .tent .practice{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);}
+  .tent .ask{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--honey);margin:6px 0 4px;letter-spacing:-.01em;}
+  .tent .ask-sub{font-size:13.5px;color:var(--ink-2);margin:0 0 18px;}
+  .tent .qr{width:168px;height:168px;margin:0 auto;padding:10px;background:#fff;border:1px solid var(--rule);}
+  .tent .qr svg{display:block;width:100%;height:100%;}
+  .tent .scan{font-size:13px;font-weight:600;margin-top:14px;}
+  .tent .credit{font-size:11px;color:var(--ink-2);margin-top:10px;}
+  .tent .stand{height:14px;margin:0 22px;border:1.5px solid var(--ink);border-top:none;border-radius:0 0 6px 6px;background:var(--rule);transform:rotate(1.2deg);}
+  .tent .caption{margin-top:22px;font-size:13.5px;color:var(--ink-2);text-align:center;}
+  .tent .caption b{color:var(--ink);}
+
+  /* ---------- section heads: left-aligned, numbered like a chart ---------- */
+  .sec{padding:68px 0;border-top:1.5px solid var(--rule-dark);}
+  .head{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:baseline;margin-bottom:40px;}
+  .head h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0;max-width:20ch;}
+  .head p{grid-column:2;margin:14px 0 0;color:var(--ink-2);max-width:56ch;}
+
+  /* ---------- the routing diagram ---------- */
+  .route{display:grid;grid-template-columns:1fr 1.2fr;gap:0;border:1.5px solid var(--ink);background:var(--card);}
+  .route .start{padding:30px 28px;border-right:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:center;}
+  .route .start h3,.route .path h3{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.2;margin:8px 0 8px;letter-spacing:-.01em;}
+  .route .start p,.route .path p{margin:0;color:var(--ink-2);font-size:16px;}
+  .route .paths{display:grid;grid-template-rows:1fr 1fr;}
+  .route .path{padding:26px 28px;position:relative;}
+  .route .path + .path{border-top:1.5px dashed var(--rule);}
+  .route .path .to{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:3px;}
+  .route .path.happy .label{color:var(--teal);}
+  .route .path.happy .to{background:var(--teal-tint);color:var(--teal);}
+  .route .path.unhappy .label{color:var(--red);}
+  .route .path.unhappy .to{background:#f3dfda;color:var(--red);}
+  .route .start .arrow{font-family:var(--mono);font-size:13px;color:var(--ink-2);margin-top:18px;}
+  .note{margin:22px 0 0;max-width:72ch;font-size:15px;color:var(--ink-2);padding-left:16px;border-left:3px solid var(--honey);}
+
+  /* ---------- what you get: chart rows ---------- */
+  .rows{border-top:1.5px solid var(--ink);}
+  .row{display:grid;grid-template-columns:180px 1fr 1.4fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline;}
+  .row .n{font-family:var(--mono);font-size:13px;color:var(--ink-2);}
+  .row h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.005em;}
+  .row p{margin:0;color:var(--ink-2);font-size:16px;}
+
+  /* ---------- pricing: a fee schedule ---------- */
+  .fees{border:1.5px solid var(--ink);background:var(--card);}
+  .fee{display:grid;grid-template-columns:1.1fr .9fr 1.4fr auto;gap:24px;align-items:center;padding:26px 28px;border-bottom:1px solid var(--rule);}
+  .fee:last-child{border-bottom:none;}
+  .fee .plan{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.01em;}
+  .fee .amt{font-family:var(--serif);font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+  .fee .amt small{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink-2);letter-spacing:0;}
+  .fee .terms{font-size:15px;color:var(--ink-2);}
+  .fee .terms b{color:var(--ink);font-weight:600;}
+  .fee.founding{background:var(--honey-tint);}
+  .stamp{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--honey);border:1.5px solid var(--honey);padding:3px 8px;border-radius:3px;transform:rotate(-2deg);}
+  .included{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:var(--ink-2);}
+  .included span::before{content:"✓ ";color:var(--teal);font-weight:600;}
+  .fineprint{margin-top:16px;font-size:14px;color:var(--ink-2);}
+
+  /* ---------- closing ---------- */
+  .close{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end;}
+  .close h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0;}
+  .close p{color:var(--ink-2);margin:18px 0 0;max-width:46ch;}
+  .close .acts{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+  .close .acts a.mail{font-size:15px;color:var(--teal);font-weight:600;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1.5px solid var(--rule-dark);padding:26px 0 44px;}
+  .foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--ink-2);}
+  .foot .word{font-size:18px;color:var(--ink);}
+  .foot .word svg{width:22px;height:22px;}
+  .foot .sp{flex:1;}
+  .foot a{color:var(--ink-2);}
+
+  /* ---------- small screens ---------- */
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:44px;padding:44px 0 56px;}
+    .tent{justify-self:center;}
+    .head{grid-template-columns:1fr;gap:8px;}
+    .head p{grid-column:1;}
+    .route{grid-template-columns:1fr;}
+    .route .start{border-right:none;border-bottom:1.5px solid var(--ink);}
+    .row{grid-template-columns:1fr;gap:6px;}
+    .fee{grid-template-columns:1fr;gap:8px;padding:22px 20px;}
+    .fee .btn{justify-self:start;margin-top:6px;}
+    .close{grid-template-columns:1fr;gap:28px;}
+    .top a.nl{display:none;}
+  }
+  @media(max-width:420px){
+    .wrap{padding:0 16px;}
+    .top .btn.sm{padding:8px 12px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="word" href="/" aria-label="Chairside home">
+      <svg viewBox="0 0 104 104" aria-hidden="true"><rect width="104" height="104" rx="22" fill="#0f6b63"/><path d="M32 28 h40 a12 12 0 0 1 12 12 v20 a12 12 0 0 1 -12 12 h-14 l-12 12 v-12 h-14 a12 12 0 0 1 -12 -12 v-20 a12 12 0 0 1 12 -12 z" fill="#fffdf8"/><path d="M42 50 l8 8 l16 -17" fill="none" stroke="#0f6b63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Chairside
+    </a>
+    <span class="sp"></span>
+    <a class="nl" href="#how">How it works</a>
+    <a class="nl" href="#pricing">Pricing</a>
+    <a class="nl" href="mailto:buildwithoris@gmail.com">Get in touch</a>
+    <a class="btn sm" href="https://forms.gle/6H9xi56En7arBfqG7" target="_blank" rel="noopener">Register</a>
+  </header>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="label">Patient feedback for dental practices</span>
+        <h1>More 5-star reviews. <em>Hear problems first.</em></h1>
+        <p class="lede">One QR code at your front desk. Happy patients go straight to your Google review page. Unhappy patients reach your office privately, so you can make it right while it still matters.</p>
+        <div class="cta">
+          <a class="btn" href="https://forms.gle/6H9xi56En7arBfqG7" target="_blank" rel="noopener">Register your practice</a>
+          <a class="btn line" href="/scan.html?p=demo">Try the patient screen</a>
+        </div>
+        <p class="fine">On your phone? Scan the card. It opens the same demo a patient would see.</p>
+      </div>
+
+      <figure class="tent" style="margin:0">
+        <div class="card">
+          <div class="practice">Your Dental Practice</div>
+          <div class="ask">How'd we do?</div>
+          <p class="ask-sub">Your feedback helps us take better care of you.</p>
+          <div class="qr"><svg viewBox="0 0 29 29" role="img" aria-label="QR code that opens the Chairside demo"><path stroke="#1c2b28" d="M0 0.5h7m1 0h3m2 0h2m2 0h4m1 0h7m-29 1h1m5 0h1m1 0h2m8 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h6m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h4m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m1 0h6m-20 1h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m4 0h1m2 0h1m1 0h2m-29 1h1m2 0h2m4 0h4m4 0h3m1 0h4m3 0h1m-29 1h1m1 0h7m1 0h3m5 0h1m3 0h1m1 0h1m1 0h2m-28 1h1m1 0h1m1 0h1m2 0h2m1 0h5m3 0h3m1 0h1m5 0h1m-24 1h2m1 0h3m2 0h2m2 0h1m7 0h2m-26 1h5m1 0h2m2 0h1m1 0h7m2 0h1m3 0h3m-26 1h4m2 0h2m1 0h3m2 0h1m1 0h1m2 0h2m2 0h3m-29 1h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m6 0h1m-28 1h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-27 1h2m1 0h1m2 0h2m3 0h1m2 0h1m4 0h1m2 0h1m1 0h3m-28 1h1m1 0h1m3 0h1m1 0h2m2 0h4m1 0h2m1 0h3m3 0h1m-24 1h3m3 0h1m1 0h2m3 0h3m1 0h2m1 0h1m2 0h1m-26 1h2m3 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h7m-19 1h2m2 0h1m3 0h1m1 0h1m1 0h1m3 0h5m-29 1h7m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m4 0h1m2 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h4m2 0h1m1 0h1m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h4m1 0h1m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h3m1 0h1m1 0h4m2 0h2m1 0h1m-28 1h7m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1"/></svg></div>
+          <div class="scan">Scan with your phone camera</div>
+          <div class="credit">Powered by Chairside</div>
+        </div>
+        <div class="stand" aria-hidden="true"></div>
+        <figcaption class="caption"><b>The only thing your team touches.</b><br>A small card that sits by the checkout.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">01 · How it works</span>
+        <div>
+          <h2>One scan, two paths.</h2>
+        </div>
+        <p>At checkout the patient scans the card and taps how their visit went. No app to download, no training for your team. What happens next depends on their answer.</p>
+      </div>
+
+      <div class="route">
+        <div class="start">
+          <span class="label">At checkout</span>
+          <h3>The patient scans and taps one of two buttons.</h3>
+          <p>"I had a good experience" or "Something wasn't right." Takes about ten seconds.</p>
+          <div class="arrow">→ goes one of two ways</div>
+        </div>
+        <div class="paths">
+          <div class="path happy">
+            <span class="label">Good visit</span>
+            <h3>Straight to your Google review page.</h3>
+            <p>The patients who loved their visit are the ones asked to post, so great visits turn into reviews.</p>
+            <span class="to">→ Public review</span>
+          </div>
+          <div class="path unhappy">
+            <span class="label">Something wasn't right</span>
+            <h3>A private note lands in your inbox.</h3>
+            <p>You hear about it first. A quick call often turns a bad visit into a loyal patient.</p>
+            <span class="to">→ Private message to your office</span>
+          </div>
+        </div>
+      </div>
+      <p class="note">Unhappy patients still see a link to post a public review if they want to. Chairside never hides it, never offers rewards and never writes review text for anyone.</p>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">02 · What you get</span>
+        <div>
+          <h2>Your rating should reflect your care.</h2>
+        </div>
+        <p>Happy patients rarely think to post. The one who had a bad morning usually does. Chairside evens that out.</p>
+      </div>
+
+      <div class="rows">
+        <div class="row">
+          <span class="n">Reviews</span>
+          <h3>More reviews from the right patients</h3>
+          <p>Your happiest patients are the ones prompted to post, so your rating climbs over time.</p>
+        </div>
+        <div class="row">
+          <span class="n">Private notes</span>
+          <h3>Problems you can actually fix</h3>
+          <p>Unhappy patients reach you directly, by email, while there's still time to put it right.</p>
+        </div>
+        <div class="row">
+          <span class="n">Dashboard</span>
+          <h3>Your numbers in one place</h3>
+          <p>See how many patients you sent to Google and how many private notes came in.</p>
+        </div>
+        <div class="row">
+          <span class="n">Setup</span>
+          <h3>Nothing to change at the front desk</h3>
+          <p>We build your branded scan page and QR card. The routing and alerts run on our side.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">03 · Pricing</span>
+        <div>
+          <h2>One product. Three ways to pay.</h2>
+        </div>
+        <p>Every plan includes everything. No contracts, cancel anytime. Prices in USD, per practice.</p>
+      </div>
+
+      <div class="fees">
+        <div class="fee founding">
+          <div>
+            <div class="plan">Founding rate</div>
+            <span class="stamp">First 3 practices only</span>
+          </div>
+          <div class="amt">$149<small> /month</small></div>
+          <div class="terms"><b>No setup fee.</b> Half the standard monthly price, locked for as long as you stay.</div>
+          <a class="btn" href="https://forms.gle/6H9xi56En7arBfqG7" target="_blank" rel="noopener">Claim a founding spot</a>
+        </div>
+        <div class="fee">
+          <div class="plan">Monthly</div>
+          <div class="amt">$299<small> /month</small></div>
+          <div class="terms"><b>+ $300 one-time setup.</b> Pay month to month.</div>
+          <a class="btn line" href="https://forms.gle/6H9xi56En7arBfqG7" target="_blank" rel="noopener">Register</a>
+        </div>
+        <div class="fee">
+          <div class="plan">Annual</div>
+          <div class="amt">$2,990<small> /year</small></div>
+          <div class="terms"><b>2 months free, setup waived.</b> Works out to about $249 a month.</div>
+          <a class="btn line" href="https://forms.gle/6H9xi56En7arBfqG7" target="_blank" rel="noopener">Register</a>
+        </div>
+      </div>
+      <div class="included">
+        <span>Your own branded scan page and QR card</span>
+        <span>Happy patients sent to Google</span>
+        <span>Private complaint alerts to your inbox</span>
+        <span>Live results dashboard</span>
+      </div>
+      <p class="fineprint">The founding rate is limited to the first 3 practices and stays locked as long as you're with Chairside.</p>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="sec">
+    <div class="wrap close">
+      <div>
+        <span class="label">04 · Get started</span>
+        <h2 style="margin-top:14px">Want Chairside at your front desk?</h2>
+        <p>Tell us about your practice and we'll build your branded version: set up, connected and running for you.</p>
+      </div>
+      <div class="acts">
+        <a class="btn" href="https://forms.gle/6H9xi56En7arBfqG7" target="_blank" rel="noopener">Register your practice</a>
+        <a class="mail" href="mailto:buildwithoris@gmail.com">Or email buildwithoris@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap">
+  <footer>
+    <div class="foot">
+      <a class="word" href="/">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><rect width="104" height="104" rx="22" fill="#0f6b63"/><path d="M32 28 h40 a12 12 0 0 1 12 12 v20 a12 12 0 0 1 -12 12 h-14 l-12 12 v-12 h-14 a12 12 0 0 1 -12 -12 v-20 a12 12 0 0 1 12 -12 z" fill="#fffdf8"/><path d="M42 50 l8 8 l16 -17" fill="none" stroke="#0f6b63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Chairside
+      </a>
+      <span>Patient feedback for dental practices</span>
+      <span class="sp"></span>
+      <a href="/privacy.html">Privacy</a>
+      <a href="mailto:buildwithoris@gmail.com">buildwithoris@gmail.com</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
